@@ -2,7 +2,7 @@
 
 🗺 Vind je weg door deze wiki:
 
-* [🔎 Analyseren](https://github.com/boudewijnbout/lets-jam-webapplicatie/wiki/%F0%9F%94%8E-Analyseren)
+* [🔎 Analyseren](https://github.com/boudewijnbout/lets-jam-webapplicatie-filtering/wiki/%F0%9F%94%8E-Analyseren)
 * [✏️ Ontwerpen](https://github.com/boudewijnbout/lets-jam-webapplicatie/wiki/%E2%9C%8F%EF%B8%8F-Ontwerpen)
 * [🔧 Bouwen](https://github.com/boudewijnbout/lets-jam-webapplicatie/wiki/%F0%9F%94%A7-Bouwen)
 * [📤 Integreren](https://github.com/boudewijnbout/lets-jam-webapplicatie/wiki/%F0%9F%93%A4-Integreren)
