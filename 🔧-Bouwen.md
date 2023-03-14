@@ -1,0 +1,3 @@
+Ik begon met de bouwfase binnen dit project door de git repository te clonen en hierin een basis SvelteKit project op te zetten, zodat ik een leeg project had waarin ik kon gaan bouwen.
+
+Voordat ik daadwerkelijk begon met het schrijven van code maakte ik twee `JSON` bestanden aan genaamd: `threads.json` en `tags.json`. Dit deed ik om de data van een REST API te simuleren en ook omdat de daadwerkelijke data die gebruikt werd in het FDND Stack project 1:1 overeenkomt met de data in deze genoemde JSON bestanden.
