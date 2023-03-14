@@ -53,4 +53,51 @@ Nadat ik een overzicht had van alle vragen maakte ik ook nog een component voor 
 
 Het moeilijkste van deze applicatie was het schrijven van alle filter logica die nog was voor het filteren van vragen. Ik maakte het mijzelf extra moeilijk door code te schrijven die zowel op de client-side als op de server-side werkte, oftewel `Progressive Enhancement`. 
 
-Ik begon met het maken van twee SvelteKit stores, genaamd: `filters` en `filteredThreads` in filters worden alle filter opties opgeslagen en in filteredThreads worden de vragen opgeslagen, nadat deze zijn gefilterd.
+Ik begon met het maken van twee SvelteKit stores, genaamd: `filters` en `filteredThreads` in filters worden alle filter opties opgeslagen en in filteredThreads worden de vragen opgeslagen, nadat deze zijn gefilterd. Nadat ik deze stores had gemaakt begon ik met het maken van de logica voor het filteren op de `server-side`. Dit deed ik door gebruik te maken van SvelteKits ingebouwde form actions.
+
+Zie hieronder een code voorbeeld waarin de waarde van de verschillende filter methodes op de server word opgehaald en in de `filters` store word opgeslagen:
+
+```js
+export const actions = {
+	// Search bar handling
+	search: async ({ request }) => {
+		const formData = await request.formData();
+		const searchQuery = formData.get("search");
+
+		// Update store with search query
+		filters.update((values) => {
+			return {
+				...values,
+				search: searchQuery,
+			};
+		});
+	},
+
+	// Checkbox filter handeling
+	checkboxFilter: async ({ request }) => {
+		const formData = await request.formData();
+		const checkboxesValue = formData.getAll("checkbox");
+
+		// Update store value with selected checkboxes
+		filters.update((values) => {
+			return {
+				...values,
+				checkboxes: checkboxesValue,
+			};
+		});
+	},
+
+	// Sorting handling
+	sort: async ({ request }) => {
+		const formData = await request.formData();
+		const sortValue = formData.get("sort");
+
+		filters.update((values) => {
+			return {
+				...values,
+				sortBy: sortValue,
+			};
+		});
+	},
+};
+```
