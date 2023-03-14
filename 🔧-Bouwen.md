@@ -48,3 +48,9 @@ Zie hieronder een code voorbeeld van het component waarin de data van de vragen 
 ```
 
 Nadat ik een overzicht had van alle vragen maakte ik ook nog een component voor de verschillende filters en maakte ik nog een component voor de zoekbalk om specifieke vragen te zoeken op naam.
+
+## 🚀 Filter logica
+
+Het moeilijkste van deze applicatie was het schrijven van alle filter logica die nog was voor het filteren van vragen. Ik maakte het mijzelf extra moeilijk door code te schrijven die zowel op de client-side als op de server-side werkte, oftewel `Progressive Enhancement`. 
+
+Ik begon met het maken van twee SvelteKit stores, genaamd: `filters` en `filteredThreads` in filters worden alle filter opties opgeslagen en in filteredThreads worden de vragen opgeslagen, nadat deze zijn gefilterd.
