@@ -51,6 +51,9 @@ Nadat ik een overzicht had van alle vragen maakte ik ook nog een component voor 
 
 ## 🚀 Filter logica
 
+
+### Server
+
 Het moeilijkste van deze applicatie was het schrijven van alle filter logica die nog was voor het filteren van vragen. Ik maakte het mijzelf extra moeilijk door code te schrijven die zowel op de client-side als op de server-side werkte, oftewel `Progressive Enhancement`. 
 
 Ik begon met het maken van twee SvelteKit stores, genaamd: `filters` en `filteredThreads` in filters worden alle filter opties opgeslagen en in filteredThreads worden de vragen opgeslagen, nadat deze zijn gefilterd. Nadat ik deze stores had gemaakt begon ik met het maken van de logica voor het filteren op de `server-side`. Dit deed ik door gebruik te maken van SvelteKits ingebouwde form actions.
@@ -101,3 +104,37 @@ export const actions = {
 	},
 };
 ```
+
+Door deze code werden de filter opties opgeslagen en konden deze worden gebruikt als waardes om de vragen mee te filteren, zie onderstaande code:
+
+```js
+// Get values from filter options
+	let filterValues = get(filters);
+
+	const searchTermFiltered = filterValues.search
+		? threads.threads.filter((thread) => {
+				return thread.name
+					.toLowerCase()
+					.includes(filterValues.search.toLowerCase());
+		  })
+		: threads.threads;
+
+	const checkBoxesFiltered =
+		filterValues.checkboxes.length === 0
+			? searchTermFiltered
+			: searchTermFiltered.filter((thread) => {
+					const x = filterValues.checkboxes
+						.map((checkbox) => {
+							return thread.applied_tags.includes(checkbox);
+						})
+						.every(Boolean);
+					return x;
+			  });
+
+	// Set filtered threads store
+	filteredThreads.set(checkBoxesFiltered);
+```
+
+### Client
+
+Op de `client-side` kwam het principe van het filteren van de vragen overeen, maar het werkte net even anders. In plaats van dat ik namelijk SvelteKit form actions moest gebruiken kon ik nu gebruik maken van `on:input`. Dit is een ingebouwde SvelteKit functie die de waarde van een HTML input automatisch kan lezen en veranderen als de eindgebruiker bijvoorbeeld iets typt.
