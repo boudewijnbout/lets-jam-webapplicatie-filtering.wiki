@@ -137,4 +137,58 @@ Door deze code werden de filter opties opgeslagen en konden deze worden gebruikt
 
 ### Client
 
-Op de `client-side` kwam het principe van het filteren van de vragen overeen, maar het werkte net even anders. In plaats van dat ik namelijk SvelteKit form actions moest gebruiken kon ik nu gebruik maken van `on:input`. Dit is een ingebouwde SvelteKit functie die de waarde van een HTML input automatisch kan lezen en veranderen als de eindgebruiker bijvoorbeeld iets typt.
+Op de `client-side` kwam het principe van het filteren van de vragen overeen, maar het werkte net even anders. In plaats van dat ik namelijk SvelteKit form actions moest gebruiken kon ik nu gebruik maken van `on:input`. Dit is een ingebouwde SvelteKit functie die de waarde van een HTML input automatisch kan lezen en veranderen als de eindgebruiker bijvoorbeeld iets typt. 
+
+Zie hieronder een voorbeeld van de zoekbalk, waarbij de waarde van de zoekbalk op de client-side word toegewezen aan de `filters` store door middel van de `on:input` functie:
+
+```html
+<script>
+    import {enhance} from "$app/forms";
+    import {filteredThreads} from "$lib/stores/filteredThreads";
+    export let threads;
+
+    // Set client side search store
+    function filterThreads(searchQuery) {
+        const filteredThreads = threads.filter((thread) => {
+            return thread.name.toLowerCase().includes(searchQuery);
+        });
+        return filteredThreads;
+    }
+</script>
+
+<form method="POST" action="?/search" use:enhance>
+    <input
+            type="search"
+            name="search"
+            on:input={(e) => filteredThreads.set(filterThreads(e.target.value))}
+            placeholder="Zoeken..."
+    />
+
+    <!-- Submit button	-->
+    <button type="submit">Zoek</button>
+</form>
+```
+
+Op de client kon ik vervolgens net als op de server de filter waardes ophalen vanuit de `filters` store en deze gebruiken om de verschillende vragen (threads) te filteren:
+
+```js
+// Stores
+    import {filteredThreads} from "$lib/stores/filteredThreads";
+    import {filters} from "$lib/stores/filters";
+
+ let threads = get(filteredThreads).length
+        ? get(filteredThreads)
+        : data.threads.threads;
+    filteredThreads.set(threads);
+
+ $: threadsF = $filters.checkboxes.length
+       ? $filteredThreads.filter((thread) => {
+           const hasEmoji = thread.applied_tags.filter((tag) =>
+              $filters.checkboxes.includes(tag)
+           );
+           if (hasEmoji.length) {
+              return thread;
+           }
+         })
+         : $filteredThreads;
+```
