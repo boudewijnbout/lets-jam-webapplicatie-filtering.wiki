@@ -1,1 +1,3 @@
-.
+Het integreren van dit project in het grotere project: FDND Stack bleek lastiger dan ik van tevoren had gedacht. Dit kwam omdat het FDND Stack project kwa code best een groot project is geworden. Hierdoor moest ik hier en daar flink zoeken naar waar ik de aangepaste logica van dit filter project moest plaatsen, daarnaast kreeg ik ook een aantal foutmeldingen, maar deze kon ik gelukkig snel oplossen. 
+
+Toen ik de vernieuwde code lokaal het draaien ging ik over tot het publiceren van de vernieuwde versie op vercel. In de praktijk stelt dit niet meer voor dan naar de `main` git branch pushen aangezien de rest automatisch gaat vanuit vercel.
