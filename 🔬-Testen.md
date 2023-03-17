@@ -1,0 +1,5 @@
+Voor het testen van mijn project heb ik twee methodes gebruikt. Ik heb een aantal user tests gedaan en ik heb tijdens het bouwen van mijn project meerdere malen mijn code en applicatie getest. 
+
+## 🙋 User test
+
+Voor de user test heb ik mede-studenten gevraagd om de `FDND Stack` applicatie te proberen en specifiek te zoeken en te filteren naar een vraag die zij zelf hadden aangemaakt. Als dit gelukt was vroeg ik naar hun ervaringen. Hier kwam bijvoorbeeld uit dat het `client-side` en `server-side` filter door elkaar heen liepen door de submit button. Aan de hand van de feedback die ik had gekregen kon ik dit oplossen. Ik heb ook mijn ouders laten zoeken naar een specifieke vraag, omdat zij totaal niet technisch zijn en niet super goed zijn met computers. Ik wilde kijken of zij alsnog alles zouden begrijpen en de desbetreffende vraag konden vinden. Ik zag mijn ouders even de pagina scannen, maar hierna begonnen zij direct met het zoeken en filteren totdat ze de desbetreffende vraag hadden gevonden.
